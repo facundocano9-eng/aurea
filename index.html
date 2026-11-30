@@ -39,7 +39,9 @@ a{color:inherit}
 .nav::-webkit-scrollbar{display:none}
 .nav a{color:var(--marfil);opacity:.85;text-decoration:none;font-size:13px;padding:6px 10px;border-radius:99px;white-space:nowrap}
 .nav a:hover{opacity:1;background:rgba(255,255,255,.08)}
-@media (max-width:620px){.nav{display:none}}
+.top-cta{display:none;color:var(--oro);border:1px solid var(--oro);font-size:13px;font-weight:600;text-decoration:none;padding:6px 14px;border-radius:99px}
+@media (max-width:620px){.nav{display:none}.top-cta{display:inline-block}}
+section{scroll-margin-top:56px}
 
 /* Hero */
 .hero{background:radial-gradient(120% 80% at 50% 0%, var(--verde-2) 0%, var(--verde) 55%, var(--verde-3) 100%);color:var(--marfil);text-align:center;padding:44px 0 0;position:relative;overflow:hidden}
@@ -121,6 +123,19 @@ details[open] summary::after{content:"–"}
 details .in{padding:0 18px 18px;font-size:15px;color:var(--tinta-suave)}
 details .in li{margin-left:18px;margin-top:4px}
 
+/* Productos */
+.prods{display:grid;gap:14px;margin-top:24px}
+@media (min-width:720px){.prods{grid-template-columns:1fr 1fr}}
+.prod{background:var(--marfil);color:var(--tinta);border-radius:16px;padding:22px 20px;border:1px solid var(--oro);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.prod-k{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--oro);font-weight:600}
+.prod h3{font-family:var(--serif);font-size:30px;color:var(--verde);line-height:1.1;margin-top:4px}
+.precio{font-family:var(--sans);font-weight:700;font-size:40px;color:var(--verde);letter-spacing:-.02em;margin-top:8px;line-height:1}
+.ahorro{display:inline-block;margin-top:8px;font-size:12.5px;font-weight:600;background:rgba(197,155,75,.2);color:#7a5a1e;padding:3px 10px;border-radius:99px}
+.prod ul{list-style:none;margin-top:14px;border-top:1px solid #e6dfcf;padding-top:12px}
+.prod li{font-size:14.5px;color:var(--tinta-suave);padding:3px 0 3px 20px;position:relative}
+.prod li::before{content:"";position:absolute;left:2px;top:11px;width:8px;height:8px;border-radius:50%;background:var(--oro)}
+.sub-h{font-family:var(--serif);font-size:28px;color:var(--oro);font-weight:600}
+.cta{display:inline-block;margin-top:22px;background:var(--oro);color:var(--verde-3);font-weight:600;font-size:15px;text-decoration:none;padding:12px 22px;border-radius:99px}
 /* Packaging */
 .pack-list{list-style:none;margin-top:18px}
 .pack-list li{padding:12px 0;border-top:1px solid rgba(197,155,75,.35);display:flex;gap:12px}
@@ -157,8 +172,9 @@ footer small{display:block;margin-top:18px;font-size:12px;opacity:.7;padding:0 2
       <a href="#yerba">La yerba</a>
       <a href="#proceso">Proceso</a>
       <a href="#cebado">Guía de cebado</a>
-      <a href="#packaging">Packaging</a>
+      <a href="#productos">Productos y precios</a>
     </nav>
+    <a class="top-cta" href="#productos">Precios</a>
   </div>
 </header>
 
@@ -169,6 +185,7 @@ footer small{display:block;margin-top:18px;font-size:12px;opacity:.7;padding:0 2
   <p class="sub">Yerba mate</p>
   <p class="origen">Selección de origen · Con palo</p>
   <p class="slogan">Suavidad y carácter en equilibrio</p>
+  <a class="cta" href="#productos">Ver productos y precios</a>
   <div class="chips">
     <span class="chip">Origen misionero</span>
     <span class="chip">Molienda fina con palo</span>
@@ -314,25 +331,46 @@ footer small{display:block;margin-top:18px;font-size:12px;opacity:.7;padding:0 2
   </div>
 </section>
 
-<section id="packaging" class="dark">
-  <div class="wrap two">
+<section id="productos" class="dark">
+  <div class="wrap">
     <div class="reveal">
-      <p class="eyebrow">Packaging</p>
-      <h2>Pensado para conservar el aroma</h2>
-      <p class="muted">Las yerbas tradicionales suelen venir en papel o polipapel que se rasga y deja escapar los aromas. AUREA usa un sistema tricapa:</p>
+      <p class="eyebrow">Nuestros productos</p>
+      <h2>Productos y precios</h2>
+      <p class="muted">AUREA Yerba Mate con palo, molienda fina y 18 a 24 meses de estacionamiento natural. Elegí el formato que mejor va con tu ritual.</p>
+    </div>
+    <div class="prods reveal">
+      <article class="prod">
+        <p class="prod-k">Formato clásico</p>
+        <h3>AUREA 500 g</h3>
+        <p class="precio">$5.000</p>
+        <ul>
+          <li>Ideal para el mate diario de estudio o trabajo</li>
+          <li>Bolsa trilaminada con zipper dentro de caja de cartulina</li>
+          <li>Guía de cebado y QR en el envase</li>
+        </ul>
+      </article>
+      <article class="prod">
+        <p class="prod-k">Formato familiar</p>
+        <h3>AUREA 1 kg</h3>
+        <p class="precio">$9.000</p>
+        <p class="ahorro">Equivale a $4.500 cada 500 g</p>
+        <ul>
+          <li>Para quien ceba todos los días o comparte la ronda</li>
+          <li>Mismo envase hermético con cierre zipper</li>
+          <li>Guía de cebado y QR en el envase</li>
+        </ul>
+      </article>
+    </div>
+    <p class="muted reveal" style="margin-top:18px;font-size:14.5px"><b style="color:var(--oro-claro)">Dónde comprar:</b> locales seleccionados de Cuyo (Mendoza, San Juan y San Luis), con degustación y asesoramiento, y online en el resto del país.</p>
+
+    <div class="reveal" style="margin-top:44px">
+      <h3 class="sub-h">El envase</h3>
       <ul class="pack-list">
         <li><b>Caja exterior</b><span>Caja de cartulina con ilustración en grabado botánico dorado y doble filete.</span></li>
         <li><b>Bolsa interior</b><span>Bolsa trilaminada que protege la yerba y conserva el aroma.</span></li>
         <li><b>Cierre zipper</b><span>Resellable: abrís, cebás y cerrás sin perder frescura. Fácil de llevar en la mochila.</span></li>
         <li><b>Información útil</b><span>Guía de armado con curva térmica de 75 a 80 °C y este código QR con tutoriales de cebado, maridajes y curado de mates.</span></li>
       </ul>
-    </div>
-    <div class="reveal">
-      <div class="formatos">
-        <div><b>500 g</b><em>$5.000</em><span>Paquete clásico</span></div>
-        <div><b>1 kg</b><em>$9.000</em><span>Rinde más</span></div>
-      </div>
-      <p class="muted" style="margin-top:20px;font-size:14.5px">Conseguila en Cuyo (Mendoza, San Juan y San Luis) en locales seleccionados, con degustación y asesoramiento en el punto de venta, y online en el resto del país.</p>
     </div>
   </div>
 </section>
